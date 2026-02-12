@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Category;
+use App\Models\Post;
+use Illuminate\Http\Request;
+
+class SiteController extends Controller
+{
+    public function index()
+    {
+        $posts = Post::with(['category', 'user'])->latest()->paginate(5);
+        $categories = Category::all();
+        
+        return view('welcome', compact('posts', 'categories'));
+    }
+    
+    public function show(Post $post)
+    {
+        return view('post', compact('post'));
+    }
+}
